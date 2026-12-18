@@ -1,10 +1,10 @@
-import os
-from dataclasses import dataclass
-from pydantic_settings import BaseSettings
+from pathlib import Path
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class Settings(BaseSettings):
     database_url: str
-    cors_origins: list[str] = ["http://0.0.0.0:8000"]
+    cors_origins: str = "http://localhost:8000"
 
-def get_settings() -> Settings:
-    return Settings(database_url=os.getenv("DATABASE_URL", "postgresql+psycopg2://catalog:catalog@catalog-db:5432/catalog"))
+    model_config = SettingsConfigDict(env_file=Path(__file__).resolve().parent.parent / ".env", env_file_encoding="utf-8")
+
+settings = Settings()
